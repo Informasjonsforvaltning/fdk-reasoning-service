@@ -6,6 +6,7 @@ import no.fdk.reasoning.cache.ReferenceDataCache
 import no.fdk.reasoning.model.CatalogType
 import no.fdk.reasoning.service.DeductionService
 import no.fdk.reasoning.utils.TestResponseReader
+import org.apache.jena.rdf.model.ModelFactory
 import org.apache.jena.vocabulary.DCTerms
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Tag
@@ -111,6 +112,29 @@ class Deduction {
 
             val result = deductionService.reason(input, CatalogType.DATASETS)
             val expected = responseReader.parseTurtleFile("rdf-data/expected/deduction-data/dataset_fdk_booleans.ttl")
+
+            assertTrue(result.isIsomorphicWith(expected))
+        }
+
+        @Test
+        fun `test add isAuth = true when dataset has authoritative quality annotation`() {
+            val input = responseReader.parseTurtleFile("rdf-data/input-graphs/dataset.ttl")
+            val dataset = input.getResource("http://brreg.no/catalogs/910244132/datasets/c32b7a4f-655f-45f6-88f6-d01f05d0f7c2")
+            input.add(
+                dataset,
+                input.createProperty("http://www.w3.org/ns/dqv#hasQualityAnnotation"),
+                input.createResource("https://data.norge.no/vocabulary/dqvno#isAuthoritative"),
+            )
+
+            val result = deductionService.reason(input, CatalogType.DATASETS)
+            val expected = ModelFactory.createDefaultModel()
+            expected.addLiteral(
+                expected.getResource(dataset.uri),
+                expected.createProperty(
+                    "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-reasoning-service/main/src/main/resources/ontology/fdk.owl#isAuthoritative",
+                ),
+                true,
+            )
 
             assertTrue(result.isIsomorphicWith(expected))
         }

@@ -123,6 +123,9 @@ class ReferenceData {
         every { referenceDataCache.highValueDatasetTypes() } returns
             responseReader
                 .parseTurtleFile("rdf-data/reference-data/high_value_dataset_types.ttl")
+        every { referenceDataCache.provenanceActivityTypes() } returns
+            responseReader
+                .parseTurtleFile("rdf-data/reference-data/provenance_activity_types.ttl")
     }
 
     @Nested
@@ -508,6 +511,32 @@ class ReferenceData {
             val expected = responseReader.parseTurtleFile("rdf-data/expected/reference-data/high_value_dataset_type.ttl")
 
             assertTrue(result.containsAll(expected))
+        }
+
+        @Test
+        fun `test provenance activity types are added from reference data`() {
+            val input = responseReader.parseTurtleFile("rdf-data/input-graphs/dataset.ttl")
+            input.add(
+                input.getResource("http://brreg.no/catalogs/910244132/datasets/c32b7a4f-655f-45f6-88f6-d01f05d0f7c2"),
+                input.createProperty("http://www.w3.org/ns/prov#wasGeneratedBy"),
+                input.createResource("https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"),
+            )
+
+            val result = referenceDataService.reason(input, CatalogType.DATASETS)
+            val expected = responseReader.parseTurtleFile("rdf-data/expected/reference-data/provenance_activity_type.ttl")
+
+            assertTrue(result.containsAll(expected))
+        }
+
+        @Test
+        fun `test exception is thrown when provenance activity types missing in reference data cache`() {
+            every { referenceDataCache.provenanceActivityTypes() } returns ModelFactory.createDefaultModel()
+
+            val input = responseReader.parseTurtleFile("rdf-data/input-graphs/dataset.ttl")
+
+            assertFailsWith<Exception> {
+                referenceDataService.reason(input, CatalogType.DATASETS)
+            }
         }
 
         @Test

@@ -61,6 +61,7 @@ application:
     productStatuses: ${REFERENCE_DATA_HOST:https://staging.fellesdatakatalog.digdir.no}/reference-data/eu/product-statuses
     serviceOutputTypes: ${REFERENCE_DATA_HOST:https://staging.fellesdatakatalog.digdir.no}/reference-data/digdir/service-output-types
     highValueDatasetTypes: ${REFERENCE_DATA_HOST:https://staging.fellesdatakatalog.digdir.no}/reference-data/digdir/high-value-dataset-types
+    provenanceActivityTypes: ${REFERENCE_DATA_HOST:https://staging.fellesdatakatalog.digdir.no}/reference-data/digdir/provenance-activity-types
     curatedDatasetTypes: ${CURATED_DATASET_TYPES:http://fdk-curation:8080/high-value-dataset-types.csv}
   databases:
     datasets: datasetHarvester
@@ -149,4 +150,5 @@ application:
     productStatuses: http://localhost:5050/reference-data/eu/product-statuses
     serviceOutputTypes: http://localhost:5050/reference-data/digdir/service-output-types
     highValueDatasetTypes: http://localhost:5050/reference-data/digdir/high-value-dataset-types
+    provenanceActivityTypes: http://localhost:5050/reference-data/digdir/provenance-activity-types
     curatedDatasetTypes: http://localhost:5050/curation/high-value-dataset-types.csv

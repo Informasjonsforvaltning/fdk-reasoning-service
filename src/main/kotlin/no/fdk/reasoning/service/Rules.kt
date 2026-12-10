@@ -6,6 +6,7 @@ fun datasetRules(napThemes: Set<String>) = """
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
     @prefix mobilitydcatap: <https://w3id.org/mobilitydcat-ap#> .
+    @prefix dqv: <http://www.w3.org/ns/dqv#> .
     @prefix fdk: <https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-reasoning-service/main/src/main/resources/ontology/fdk.owl#> .
 
     [seriesIsDataset:
@@ -16,6 +17,12 @@ fun datasetRules(napThemes: Set<String>) = """
         (?dataset rdf:type dcat:Dataset),
         (?dataset dct:provenance ?provenance),
         equal(?provenance, <http://data.brreg.no/datakatalog/provinens/nasjonal>)
+        -> (?dataset fdk:isAuthoritative 'true'^^xsd:boolean) ]
+
+    [isAuthoritative-qualityAnnotation:
+        (?dataset rdf:type dcat:Dataset),
+        (?dataset dqv:hasQualityAnnotation ?annotation),
+        equal(?annotation, <https://data.norge.no/vocabulary/dqvno#isAuthoritative>)
         -> (?dataset fdk:isAuthoritative 'true'^^xsd:boolean) ]
 
     [isRelatedToTransportportal:

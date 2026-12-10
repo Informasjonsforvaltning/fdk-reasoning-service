@@ -1,0 +1,28 @@
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+<https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision>
+        a               skos:Concept, prov:Activity;
+        dct:identifier  "https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision"^^xsd:anyURI;
+        skos:inScheme   <https://data.norge.no/vocabulary/provenance-activity-type>;
+        skos:prefLabel  "administrative decision"@en , "vedtak"@nb , "vedtak"@nn .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#ai-creation>
+        a               skos:Concept, prov:Activity;
+        dct:identifier  "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation"^^xsd:anyURI;
+        skos:inScheme   <https://data.norge.no/vocabulary/provenance-activity-type>;
+        skos:prefLabel  "AI creation"@en , "KI-generering"@nb , "KI-generering"@nn .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-third-party>
+        a               skos:Concept, prov:Activity;
+        dct:identifier  "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-third-party"^^xsd:anyURI;
+        skos:inScheme   <https://data.norge.no/vocabulary/provenance-activity-type>;
+        skos:prefLabel  "collecting from third party"@en , "innhenting fra tredjepart"@nb , "innhenting frå tredjepart"@nn .
+
+<https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user>
+        a               skos:Concept, prov:Activity;
+        dct:identifier  "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"^^xsd:anyURI;
+        skos:inScheme   <https://data.norge.no/vocabulary/provenance-activity-type>;
+        skos:prefLabel  "collecting from the user"@en , "innhenting fra brukeren"@nb , "innhenting frå brukaren"@nn .
