@@ -171,6 +171,20 @@ class Cache : ApiTestContext() {
     }
 
     @Test
+    fun testCacheProvenanceActivityTypes() {
+        every { uris.provenanceActivityTypes } returns
+            "http://localhost:5050/reference-data/digdir/provenance-activity-types" andThen
+            "http://localhost:5050/404"
+
+        val expected = responseReader.parseTurtleFile("rdf-data/reference-data/provenance_activity_types.ttl")
+
+        cache.updateProvenanceActivityTypes()
+        assertTrue(expected.isIsomorphicWith(cache.provenanceActivityTypes()), "able to update model")
+        cache.updateProvenanceActivityTypes()
+        assertTrue(expected.isIsomorphicWith(cache.provenanceActivityTypes()), "keeps old data when update fails")
+    }
+
+    @Test
     fun testCachePlannedAvailabilities() {
         every { uris.plannedAvailabilities } returns
             "http://localhost:5050/reference-data/eu/planned-availabilities" andThen

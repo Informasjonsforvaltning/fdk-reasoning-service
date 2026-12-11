@@ -56,6 +56,7 @@ class ReferenceDataService(private val referenceDataCache: ReferenceDataCache) :
         "EU continents" to referenceDataCache.euContinents(),
         "EU countries" to referenceDataCache.euCountries(),
         "High value dataset types" to referenceDataCache.highValueDatasetTypes(),
+        "Provenance activity types" to referenceDataCache.provenanceActivityTypes(),
     )
 
     private fun informationModelReferenceData(): Model = requireAndUnion(

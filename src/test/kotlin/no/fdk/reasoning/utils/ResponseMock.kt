@@ -150,6 +150,10 @@ fun startMockServer() {
                 .willReturn(ok(File("src/test/resources/rdf-data/reference-data/high_value_dataset_types.ttl").readText())),
         )
         mockserver.stubFor(
+            get(urlEqualTo("/reference-data/digdir/provenance-activity-types"))
+                .willReturn(ok(File("src/test/resources/rdf-data/reference-data/provenance_activity_types.ttl").readText())),
+        )
+        mockserver.stubFor(
             get(urlEqualTo("/curation/high-value-dataset-types.csv"))
                 .willReturn(ok(File("src/test/resources/curation/high-value-dataset-types.csv").readText())),
         )

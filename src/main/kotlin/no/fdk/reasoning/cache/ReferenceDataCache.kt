@@ -92,6 +92,8 @@ class ReferenceDataCache(private val uris: ApplicationURI) {
 
     fun highValueDatasetTypes(): Model = HIGH_VALUE_DATASET_TYPES
 
+    fun provenanceActivityTypes(): Model = PROVENANCE_ACTIVITY_TYPES
+
     private val startupUpdates: List<() -> Unit> =
         listOf(
             ::updateOrganizations,
@@ -130,6 +132,7 @@ class ReferenceDataCache(private val uris: ApplicationURI) {
             ::updateProductStatuses,
             ::updateServiceOutputTypes,
             ::updateHighValueDatasetTypes,
+            ::updateProvenanceActivityTypes,
         )
 
     @EventListener
@@ -270,6 +273,9 @@ class ReferenceDataCache(private val uris: ApplicationURI) {
     @Scheduled(cron = "0 10 20 * * ?")
     fun updateHighValueDatasetTypes() = refresh("high value dataset types", uris.highValueDatasetTypes, HIGH_VALUE_DATASET_TYPES)
 
+    @Scheduled(cron = "0 5 20 * * ?")
+    fun updateProvenanceActivityTypes() = refresh("provenance activity types", uris.provenanceActivityTypes, PROVENANCE_ACTIVITY_TYPES)
+
     private companion object {
         val ORGANIZATIONS: Model = ModelFactory.createDefaultModel()
         val LOS: Model = ModelFactory.createDefaultModel()
@@ -307,5 +313,6 @@ class ReferenceDataCache(private val uris: ApplicationURI) {
         val PRODUCT_STATUSES: Model = ModelFactory.createDefaultModel()
         val SERVICE_OUTPUT_TYPES: Model = ModelFactory.createDefaultModel()
         val HIGH_VALUE_DATASET_TYPES: Model = ModelFactory.createDefaultModel()
+        val PROVENANCE_ACTIVITY_TYPES: Model = ModelFactory.createDefaultModel()
     }
 }

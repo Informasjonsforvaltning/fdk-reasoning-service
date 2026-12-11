@@ -41,5 +41,6 @@ data class ApplicationURI(
     val productStatuses: String,
     val serviceOutputTypes: String,
     val highValueDatasetTypes: String,
+    val provenanceActivityTypes: String,
     val curatedDatasetTypes: String,
 )
